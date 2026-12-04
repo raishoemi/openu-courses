@@ -1,0 +1,293 @@
+\documentclass[14pt]{extarticle}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Hebrew setup
+\setdefaultlanguage{hebrew}
+\setotherlanguage{english}
+\newfontfamily\hebrewfont[Script=Hebrew]{Arial}
+
+% Math font setup for proper Greek symbols
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% Increase line spacing throughout document
+\linespread{1.3}
+
+\usepackage[margin=1in]{geometry}
+
+% Left-aligned equation environment
+\newenvironment{lefteqs}{%
+    \begin{english}%
+    \begin{flushleft}%
+    \renewcommand{\arraystretch}{1.3}%
+    $\begin{array}{@{}l@{}}%
+}{%
+    \end{array}$%
+    \end{flushleft}%
+    \end{english}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{מטלה 3 - פיסיקה של החלקיקים היסודיים}}\\[0.5em]
+    {\large שי רואימי - 318986270}\\[0.3em]
+\end{center}
+
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 1}
+
+$J$ הוא סך התנע הזוויתי של החלקיק, הוא כולל בתוכו את הספין של הקווארקים ($S$)
+ואת התנע הזוויתי המסלולי, כאשר $J = L + S$.
+
+$P$ הוא אופרטור הזוגיות (parity), בעל ערכים עצמיים $\pm 1$, כך שמתקיים $P^2 = 1$.
+$P$ מבצע היפוך מרחבי, כלומר $\vec{r} \to -\vec{r}$ על החלקיק.
+
+מזון (meson) מורכב מקווארק ואנטי-קווארק. לכל קווארק $P=+1$ ולכל אנטי-קווארק $P=-1$.
+ולכן לכל מזון בעל תנע זוויתי אורביטלי $L$ מתקיים $P = (-1)^{L+1}$.
+
+\begin{lefteqs}
+    L=0,\, S=0 \Rightarrow J=0 \Rightarrow P=(-1)^{0+1} = -1 \Rightarrow 0^- \\
+    L=0,\, S=1 \Rightarrow J=1 \Rightarrow P=(-1)^{0+1} = -1 \Rightarrow 1^- \\
+    L=1,\, S=0 \Rightarrow J=1 \Rightarrow P=1 \Rightarrow 1^+ \\
+    L=1,\, S=1 \Rightarrow J=0,1,2 \Rightarrow P=1 \Rightarrow 0^+,\, 1^+,\, 2^+
+\end{lefteqs}
+
+לפי טבלה 4.6, החלקיק $a_0$ הוא סקלר ($0^+$).
+
+החלקיק $\pi$ הוא פסאודו-סקלר ($0^-$).
+
+החלקיק $\rho$ הוא וקטור ($1^-$) והחלקיק $a_1$ הוא וקטור אקסיאלי ($1^+$).
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 2}
+(שאלה 5.1 בספר הקורס)
+
+\textbf{א)}
+המסה האמפירית של הדויטרון היא $1875.6 \frac{MeV}{c^2}$. ידוע לנו שהוא מורכב מפרוטון
+וניוטרון, שסכום מסות המנוחה שלהם הוא:
+\begin{lefteqs}
+    938.272 + 939.565 = 1877.837 \frac{MeV}{c^2}
+\end{lefteqs}
+
+אנרגיית הקשר היא:
+\begin{lefteqs}
+    1877.837 - 1875.6 = 2.237 \, MeV
+\end{lefteqs}
+
+כיוון ש-$2.237 \ll 1877$, המערכת אינה יחסותית.
+
+\textbf{ב)}
+המסה האפקטיבית של $u$ היא $336 \frac{MeV}{c^2}$ ושל $d$ היא $340 \frac{MeV}{c^2}$.
+סכום המסות הוא $676 \frac{MeV}{c^2}$, והמסה של פיון טעון היא $139.57 \frac{MeV}{c^2}$.
+
+אנרגיית הקשר היא:
+\begin{lefteqs}
+    676 - 139.57 = 536.43 \, MeV
+\end{lefteqs}
+
+כיוון ש-$536.43 \not\ll 676$, המערכת יחסותית.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 3}
+(שאלה 5.3 מספר הקורס)
+
+\begin{lefteqs}
+    (5.12) \quad \left\{ \left( \frac{2}{na} \right)^3 \frac{(n-l-1)!}{2n \left[ (n+l)! \right]^3} \right\}^{\frac{1}{2}} e^{-\frac{r}{na}} \\
+    \qquad \cdot \left( \frac{2r}{na} \right)^l L^{2l+1}_{n-l-1}\left( \frac{2r}{na} \right) Y^{m_l}_l(\theta, \phi) \, e^{-\frac{i E_n t}{\hbar}}
+\end{lefteqs}
+
+\begin{lefteqs}
+    a = \frac{\hbar^2}{m e^2} = 0.529 \cdot 10^{-8} \, cm \quad , \quad E_n = -\frac{m e^4}{2 \hbar^2 n^2}
+\end{lefteqs}
+
+עבור $n=2$ ישנם ערכי $(l, m_l)$: $(0,0) \, , (1,-1) \, , (1,0) \, , (1,1)$.
+
+מהספר מבוא למכניקה קוונטית:
+\begin{lefteqs}
+    l=0 \Rightarrow L^{2l+1}_{n-l-1} = L^1_1(x) = -x+2 \\
+    l=1 \Rightarrow L^{2l+1}_{n-l-1} = L^3_0(x) = 1
+\end{lefteqs}
+
+אציין שהספר הזה משתמש בקונבנציה חדשה יותר לפולינומי Laguerre מאשר בספר הקורס,
+לכן עלינו להכפיל את הפולינומים ב-$q!$, כלומר ב-$(n+l)!$,
+על מנת שתתקיים הנורמליזציה $\int |\psi|^2 d^3r = 1$.
+\begin{lefteqs}
+    L^1_1(x) = 2! \, (-x+2) = -2x+4 \quad , \quad L^3_0 = 3! \cdot 1 = 6
+\end{lefteqs}
+
+\begin{lefteqs}
+    Y^0_0 = \sqrt{\frac{1}{4\pi}} \quad , \quad Y^0_1 = \sqrt{\frac{3}{4\pi}} \cos(\theta) \quad , \quad Y^{\pm 1}_1 = \mp \sqrt{\frac{3}{8\pi}} \sin(\theta) \, e^{\pm i\phi}
+\end{lefteqs}
+
+\begin{lefteqs}
+    E_2 = -\frac{m e^4}{8 \hbar^2}
+\end{lefteqs}
+
+\begin{lefteqs}
+    \psi_{200} = \sqrt{\left( \frac{2}{2a} \right)^3 \cdot \frac{1}{32}} \cdot e^{-\frac{r}{2a}} L^1_1\left( \frac{2r}{2a} \right) \cdot Y^0_0 \cdot e^{-\frac{i E_2 t}{\hbar}} \\
+    = \frac{1}{4a} \cdot \frac{1}{\sqrt{2a}} \cdot e^{-\frac{r}{2a}} \left( -\frac{2r}{a} + 4 \right) \cdot \frac{1}{\sqrt{4\pi}} \cdot e^{-\frac{i E_2 t}{\hbar}} \\
+    = \frac{1}{4a} \cdot \frac{1}{\sqrt{2a\pi}} \left( 2 - \frac{r}{a} \right) \cdot e^{-\frac{r}{2a}} \cdot e^{-\frac{i E_2 t}{\hbar}}
+\end{lefteqs}
+
+\begin{lefteqs}
+    \psi_{210} = \sqrt{\frac{1}{a^3} \cdot \frac{1}{4 \cdot 6^3}} \cdot e^{-\frac{r}{2a}} \left( \frac{2r}{2a} \right)^1 L^3_0\left( \frac{r}{a} \right) \cdot Y^0_1 \cdot e^{-\frac{i E_2 t}{\hbar}} \\
+    = \frac{1}{12a} \cdot \frac{1}{\sqrt{6a}} \cdot 6 \cdot e^{-\frac{r}{2a}} \cdot \frac{r}{a} \sqrt{\frac{3}{4\pi}} \cos(\theta) \cdot e^{-\frac{i E_2 t}{\hbar}} \\
+    = \frac{1}{4a^2 \sqrt{2a\pi}} \cdot r \, e^{-\frac{r}{2a}} \cdot \cos(\theta) \cdot e^{-\frac{i E_2 t}{\hbar}}
+\end{lefteqs}
+
+\begin{lefteqs}
+    \psi_{21\pm1} = \sqrt{\frac{1}{a^3} \cdot \frac{1}{4 \cdot 6^3}} \cdot e^{-\frac{r}{2a}} \cdot \frac{r}{a} \cdot L^3_0\left( \frac{r}{a} \right) \cdot Y^{\pm 1}_1 \cdot e^{-\frac{i E_2 t}{\hbar}} \\
+    = \mp \frac{1}{8a^2 \sqrt{\pi a}} \cdot r \cdot e^{-\frac{r}{2a}} \sin(\theta) \, e^{\pm i\phi} \cdot e^{-\frac{i E_2 t}{\hbar}}
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 4}
+(שאלה 5.5 מספר הקורס)
+
+\begin{lefteqs}
+    (5.19) \quad \Delta E_{fs} = -\alpha^4 mc^2 \cdot \frac{1}{4n^4} \left( \frac{2n}{j + \frac{1}{2}} - \frac{3}{2} \right) \\
+    (5.10) \quad E_n = -\alpha^2 mc^2 \cdot \frac{1}{2n^2} \\
+    \alpha = \frac{1}{137.036}
+\end{lefteqs}
+
+\begin{lefteqs}
+    n=2,\, j=\frac{3}{2}: \quad E_2 = -\alpha^2 mc^2 \frac{1}{8} \quad , \quad \Delta E_{fs} = -\alpha^4 mc^2 \frac{1}{64} \left( 2 - \frac{3}{2} \right) \\
+    n=2,\, j=\frac{1}{2}: \quad E_2 = -\alpha^2 mc^2 \frac{1}{8} \quad , \quad \Delta E_{fs} = -\alpha^4 mc^2 \frac{1}{64} \left( 4 - \frac{3}{2} \right)
+\end{lefteqs}
+
+\begin{lefteqs}
+    E_{\frac{3}{2}} - E_{\frac{1}{2}} = -\alpha^4 mc^2 \cdot \frac{1}{64} \left( \frac{1}{2} - \frac{5}{2} \right) = \alpha^4 mc^2 \frac{1}{32} \\
+    = \left( \frac{1}{137} \right)^4 \cdot 0.511 \cdot 10^6 \cdot \frac{1}{32} = 4.53 \cdot 10^{-5} \, eV
+\end{lefteqs}
+
+\begin{lefteqs}
+    E_2 - E_1 = -13.6 \left( \frac{1}{4} - 1 \right) = 10.2 \, eV
+\end{lefteqs}
+
+כלומר, ההפרש בין רמות האנרגיה שמתקבלות ב-Fine Structure קטן בכ-5 סדרי גודל
+מההפרש בין רמות אנרגיה שמשתנות ע"י $n$.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 5}
+(שאלה 5.8 מספר הקורס)
+
+עבור $n=3$ ישנם ערכי $l=0,1,2$.
+
+עבור $l=0, S=0$ מתקיים $j=0$.
+
+עבור $l=0, S=1$ מתקיים $j=1$.
+
+עבור $l=1, S=0$ מתקיים $j=1$.
+
+עבור $l=1, S=1$ מתקבלים $j=0,1,2$.
+
+כמו כן, עבור $l=2, S=0$ מתקיים $j=2$, ועבור $l=2, S=1$ מתקבלים $j=1,2,3$.
+
+ערכי $\epsilon$ מתקבלים מטבלה 5.30:
+\begin{lefteqs}
+    \epsilon = \begin{cases}
+        -\frac{3l+4}{(l+1)(2l+3)} & j = l+1 \\[0.5em]
+        \frac{1}{l(l+1)} & j = l \\[0.5em]
+        \frac{3l-1}{l(2l-1)} & j = l-1
+    \end{cases}
+\end{lefteqs}
+
+\begin{lefteqs}
+    (5.27) \quad E^{pos}_3 = \frac{1}{2} E_3 = \frac{-13.6}{2 \cdot 3^2} = -0.756 \, eV \\
+    (5.29) \quad E^{pos}_{fs} = \alpha^4 mc^2 \cdot \frac{1}{2 \cdot 3^3} \left[ \frac{11}{32 \cdot 3} - \frac{1 + \frac{\epsilon}{2}}{2l+1} \right] \\
+    = 2.68 \cdot 10^{-5} \left[ 0.1146 - \frac{1 + \frac{\epsilon}{2}}{2l+1} \right]
+\end{lefteqs}
+
+בנוסף, יש להתייחס לתיקון "השמדה" שמתקיים רק במקרה של $l=0, S=1$.
+\begin{lefteqs}
+    \Delta E_{ann} = \alpha^4 mc^2 \cdot \frac{1}{4 \cdot 3^3} = 1.342 \cdot 10^{-5} \, eV
+\end{lefteqs}
+
+\begin{lefteqs}
+    l=0,\, S=0,\, j=0,\, \epsilon=0 \Rightarrow \Delta E_{fs} = -2.37 \cdot 10^{-5} \, eV \\
+    l=0,\, S=1,\, j=1,\, \epsilon=-\frac{4}{3} \Rightarrow \Delta E = \Delta E_{fs} + \Delta E_{ann} = -5.86 \cdot 10^{-6} + 1.342 \cdot 10^{-5} \\
+    \qquad = 7.56 \cdot 10^{-6} \, eV \\
+    l=1,\, S=0,\, j=1,\, \epsilon=0 \Rightarrow \Delta E_{fs} = -5.86 \cdot 10^{-6} \, eV \\
+    l=1,\, S=1,\, j=2,\, \epsilon=-\frac{7}{10} \Rightarrow \Delta E_{fs} = -2.74 \cdot 10^{-6} \, eV \\
+    l=1,\, S=1,\, j=1,\, \epsilon=\frac{1}{2} \Rightarrow \Delta E_{fs} = -8.1 \cdot 10^{-6} \, eV \\
+    l=1,\, S=1,\, j=0,\, \epsilon=2 \Rightarrow \Delta E_{fs} = -1.48 \cdot 10^{-5} \, eV \\
+    l=2,\, S=0,\, j=2,\, \epsilon=0 \Rightarrow \Delta E_{fs} = -2.29 \cdot 10^{-6} \, eV \\
+    l=2,\, S=1,\, j=3,\, \epsilon=-\frac{10}{21} \Rightarrow \Delta E_{fs} = -1.01 \cdot 10^{-6} \, eV \\
+    l=2,\, S=1,\, j=2,\, \epsilon=\frac{1}{6} \Rightarrow \Delta E_{fs} = -2.74 \cdot 10^{-6} \, eV \\
+    l=2,\, S=1,\, j=1,\, \epsilon=\frac{5}{6} \Rightarrow \Delta E_{fs} = -4.52 \cdot 10^{-6} \, eV
+\end{lefteqs}
+
+ישנן 10 רמות אנרגיה, ו-9 רמות אנרגיה שונות. האנרגיה
+שמתקבלת עם $\Delta E_{fs} = -2.74 \cdot 10^{-6} \, eV$ מנוונת. היא מתקבלת עבור $l=1, S=1, j=2$
+וכן עבור $l=2, S=1, j=2$.
+
+נצייר דיאגרמת רמות אנרגיה, כאשר כמו בדיגרמה 5.6 נסמן את רמות האנרגיה ב $S(\ell=0), \, P(\ell=1), \, D(\ell=2)$
+
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{maman3_diagram.png}
+\end{center}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 6}
+(שאלה 5.17 מספר הקורס)
+
+נעזר בנוסחה 5.62 ובנוסחאות 5.51, 5.52, 5.53.
+
+וכן אעזר בדיאגרמות האנטי-סימטריות בטעם הקווארקים בעמודים 185-186:
+\begin{lefteqs}
+    |\Sigma^+ : \tfrac{1}{2} \, \tfrac{1}{2} \rangle = \frac{\sqrt{2}}{3} \Big[ (\uparrow\downarrow\uparrow - \downarrow\uparrow\uparrow) \frac{1}{\sqrt{2}} \cdot (usu - suu) \frac{1}{\sqrt{2}} \\
+    \qquad + (\uparrow\uparrow\downarrow - \uparrow\downarrow\uparrow) \frac{1}{\sqrt{2}} \cdot (uus - usu) \frac{1}{\sqrt{2}} \\
+    \qquad + (\uparrow\uparrow\downarrow - \downarrow\uparrow\uparrow) \frac{1}{\sqrt{2}} \cdot (uus - suu) \frac{1}{\sqrt{2}} \Big] \\
+    = \frac{1}{3\sqrt{2}} \Big[ usu (\uparrow\downarrow\uparrow - \downarrow\uparrow\uparrow - \uparrow\uparrow\downarrow + \uparrow\downarrow\uparrow) \\
+    \qquad + suu (\downarrow\uparrow\uparrow - \uparrow\downarrow\uparrow + \downarrow\uparrow\uparrow - \uparrow\uparrow\downarrow) \\
+    \qquad + uus (\uparrow\uparrow\downarrow - \uparrow\downarrow\uparrow + \uparrow\uparrow\downarrow - \downarrow\uparrow\uparrow) \Big] \\
+    = \frac{1}{3\sqrt{2}} \Big[ usu (2\uparrow\downarrow\uparrow - \downarrow\uparrow\uparrow - \uparrow\uparrow\downarrow) + suu (2\downarrow\uparrow\uparrow - \uparrow\downarrow\uparrow - \uparrow\uparrow\downarrow) \\
+    \qquad + uus (2\uparrow\uparrow\downarrow - \uparrow\downarrow\uparrow - \downarrow\uparrow\uparrow) \Big] \\
+    = \frac{1}{3\sqrt{2}} \Big[ 2u(\uparrow)s(\downarrow)u(\uparrow) - u(\downarrow)s(\uparrow)u(\uparrow) - u(\uparrow)s(\uparrow)u(\downarrow) \\
+    \qquad + 2s(\downarrow)u(\uparrow)u(\uparrow) - s(\uparrow)u(\downarrow)u(\uparrow) - s(\uparrow)u(\uparrow)u(\downarrow) \\
+    \qquad + 2u(\uparrow)u(\uparrow)s(\downarrow) - u(\uparrow)u(\downarrow)s(\uparrow) - u(\downarrow)u(\uparrow)s(\uparrow) \Big]
+\end{lefteqs}
+
+\begin{lefteqs}
+    |\Lambda : \tfrac{1}{2} \, {-\tfrac{1}{2}} \rangle = \\
+    \frac{\sqrt{2}}{3} \Big[ (\uparrow\downarrow\downarrow - \downarrow\uparrow\downarrow) \frac{1}{\sqrt{2}} \cdot (2uds - 2dus + usd - sud - dsu + sdu) \frac{1}{\sqrt{12}} \\
+    \qquad + (\downarrow\uparrow\downarrow - \downarrow\downarrow\uparrow) \frac{1}{\sqrt{2}} \cdot (2sud - 2sdu + dus - dsu - uds + usd) \frac{1}{\sqrt{12}} \\
+    \qquad + (\uparrow\downarrow\downarrow - \downarrow\downarrow\uparrow) \frac{1}{\sqrt{2}} \cdot (2usd - 2dsu + uds - sdu - dus + sud) \frac{1}{\sqrt{12}} \Big] \\
+    = \frac{1}{6\sqrt{3}} \Big[ uds (2\uparrow\downarrow\downarrow - 2\downarrow\uparrow\downarrow - \downarrow\uparrow\downarrow + \downarrow\downarrow\uparrow + \uparrow\downarrow\downarrow - \downarrow\downarrow\uparrow) \\
+    \qquad + dus (-2\uparrow\downarrow\downarrow + 2\downarrow\uparrow\downarrow + \downarrow\uparrow\downarrow - \downarrow\downarrow\uparrow - \uparrow\downarrow\downarrow + \downarrow\downarrow\uparrow) \\
+    \qquad + usd (\uparrow\downarrow\downarrow - \downarrow\uparrow\downarrow + \downarrow\uparrow\downarrow - \downarrow\downarrow\uparrow + 2\uparrow\downarrow\downarrow - 2\downarrow\downarrow\uparrow) \\
+    \qquad + sud (-\uparrow\downarrow\downarrow + \downarrow\uparrow\downarrow + 2\downarrow\uparrow\downarrow - 2\downarrow\downarrow\uparrow + \uparrow\downarrow\downarrow - \downarrow\downarrow\uparrow) \\
+    \qquad + dsu (-\uparrow\downarrow\downarrow + \downarrow\uparrow\downarrow - \downarrow\uparrow\downarrow + \downarrow\downarrow\uparrow - 2\uparrow\downarrow\downarrow + 2\downarrow\downarrow\uparrow) \\
+    \qquad + sdu (\uparrow\downarrow\downarrow - \downarrow\uparrow\downarrow - 2\downarrow\uparrow\downarrow + 2\downarrow\downarrow\uparrow - \uparrow\downarrow\downarrow + \downarrow\downarrow\uparrow) \Big] \\
+    = \frac{1}{2\sqrt{3}} \Big[ u(\uparrow)d(\downarrow)s(\downarrow) - u(\downarrow)d(\uparrow)s(\downarrow) + d(\downarrow)u(\uparrow)s(\downarrow) \\
+    \qquad - d(\uparrow)u(\downarrow)s(\downarrow) + u(\uparrow)s(\downarrow)d(\downarrow) - u(\downarrow)s(\downarrow)d(\uparrow) \\
+    \qquad + s(\downarrow)u(\uparrow)d(\downarrow) - s(\downarrow)u(\downarrow)d(\uparrow) + d(\downarrow)s(\downarrow)u(\uparrow) \\
+    \qquad - d(\uparrow)s(\downarrow)u(\downarrow) + s(\downarrow)d(\downarrow)u(\uparrow) - s(\downarrow)d(\uparrow)u(\downarrow) \Big]
+\end{lefteqs}
+
+
+\end{document}
