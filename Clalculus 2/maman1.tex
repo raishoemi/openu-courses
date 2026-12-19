@@ -1,0 +1,466 @@
+\documentclass[14pt]{extarticle}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Hebrew setup
+\setdefaultlanguage{hebrew}
+\setotherlanguage{english}
+\newfontfamily\hebrewfont[Script=Hebrew]{Arial}
+
+% Math font setup for proper Greek symbols
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% Increase line spacing throughout document
+\linespread{1.3}
+
+\usepackage[margin=1in]{geometry}
+
+% Left-aligned equation environment
+\newenvironment{lefteqs}{%
+    \begin{english}%
+    \begin{flushleft}%
+    \renewcommand{\arraystretch}{1.3}%
+    $\begin{array}{@{}l@{}}%
+}{%
+    \end{array}$%
+    \end{flushleft}%
+    \end{english}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{מטלה 1 - חשבון דיפרנציאלי ואנטגרלי ב}}\\[0.5em]
+    {\large שי רואימי - 318986270}\\[0.3em]
+\end{center}
+
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 1}
+
+\textbf{א)}
+
+\begin{lefteqs}
+    \displaystyle \sum \frac{(-2)^n - n\sin(n)}{n \cdot 2^n} = \displaystyle \sum \frac{(-2)^n}{n \cdot 2^n} - \frac{n\sin(n)}{n \cdot 2^n} = \\
+    = \displaystyle \sum \frac{(-2)^n}{n \cdot 2^n} - \frac{n\sin(n)}{n \cdot 2^n} = \displaystyle \sum \frac{(-1)^n \cdot 2^n}{n \cdot 2^n} - \displaystyle \sum \frac{\sin(n)}{2^n} = \\
+    = \displaystyle \sum \frac{(-1)^n}{n} - \displaystyle \sum \frac{\sin(n)}{2^n}
+\end{lefteqs}
+
+נסתכל על הטור:
+
+\begin{lefteqs}
+    \displaystyle \sum \frac{(-1)^n}{n} = (-1)^n \cdot \frac{1}{n}
+\end{lefteqs}
+
+לייבניץ: כי מתקיימים התנאים $a_n > a_{n+1}$ לכל $n$ טבעי וכן $\lim_{n \rightarrow \infty} a_n = 0$
+
+עבור $a_n = \frac{1}{n}$, ולכן טור זה מתכנס.
+
+נעבור לטור: $\sum \frac{\sin(n)}{2^n}$,
+
+\begin{lefteqs}
+    0 \leq \left| \frac{\sin(n)}{2^n} \right| \leq \frac{1}{2^n}
+\end{lefteqs}
+
+הטור $\sum \frac{1}{2^n}$ גיאומטרי, עם $|r| = \frac{1}{2} < 1$ ולכן הוא מתכנס.
+
+לכן הטור $\sum \left| \frac{\sin(n)}{2^n} \right|$ מתכנס, כלומר הטור $\sum \frac{\sin(n)}{2^n}$ מתכנס בהחלט, ולכן מתכנס.
+
+מכיוון ששני הטורים $\sum \frac{n\sin(n)}{n \cdot 2^n}$ ו $\sum \frac{(-2)^n}{n \cdot 2^n}$ מתכנסים,
+
+אז גם הטור $\sum \frac{(-2)^n - n\sin(n)}{n \cdot 2^n}$ מתכנס.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{ב)}
+\begin{lefteqs}
+    \forall q>0, \, \displaystyle \sum q^{\ln(n)} = \displaystyle \sum n^{\ln(q)} = \displaystyle \sum \frac{1}{n^{-\ln(q)}}
+\end{lefteqs}
+
+לפי משפט התכנסות טורים הרמוניים מוכללים, הטור מתכנס אם:
+
+\begin{lefteqs}
+    -\ln(q) > 1 \iff \ln(q) < -1 \iff q < e^{-1}
+\end{lefteqs}
+
+כלומר הטור מתכנס לערכי $q$: $0 < q < e^{-1}$.
+
+\newpage
+
+\textbf{\large שאלה 2}
+
+\textbf{א)}
+
+\begin{lefteqs}
+    g(x) = \frac{x}{(1-x)^2}
+\end{lefteqs}
+
+נשים לב כי:
+
+\begin{lefteqs}
+    \frac{d}{dx}(\frac{1}{1-x}) = \frac{1}{(1-x)^2} \Rightarrow g(x) = x \cdot \frac{d}{dx}(\frac{1}{1-x})
+\end{lefteqs}
+
+נגדיר סכום $S(x) = \sum_{n=0}^{\infty} x^n$, לכל $|x| \leq 1$:
+
+\begin{lefteqs}
+    S(x) = 1 + x + x^2 + \dots \\
+    x \cdot S(x) = x + x^2 + x^3 + \dots \\
+    S(x) - x \cdot S(x) = 1 \Rightarrow S(x) = \frac{1}{1-x}
+\end{lefteqs}
+
+ניתן לגזור טור חזקות איבר-איבר בתוך תחום ההתכנסות שלו:
+
+\begin{lefteqs}
+    \frac{d}{dx} S(x) = \frac{d}{dx} \frac{1}{1-x} \Rightarrow \displaystyle \sum_{n=1}^{\infty} n x^{n-1} = \frac{1}{(1-x)^2} \\
+    g(x) = x \cdot \frac{d}{dx}(\frac{1}{1-x}) = x \cdot \displaystyle \sum_{n=1}^{\infty} n \cdot x^{n-1} = \displaystyle \sum_{n=1}^{\infty} n \cdot x^n
+\end{lefteqs}
+
+כלומר פיתוח מקלורן של $g(x)$ הוא $g(x) = \sum_{n=1}^{\infty} n x^n$. סכום זה מתבדר עבור $x = \pm 1$
+
+(נניח בשלילה שהוא מתכנס, אז הסדרה $n(\pm 1)^n$ מתכנסת, וסדרה זו אינה מתכנסת)
+
+כלומר הטור תקף עבור התחום $|x| < 1$
+
+\begin{lefteqs}
+    \displaystyle \sum_{n=0}^{\infty} n \cdot 3^{-n} = \displaystyle \sum_{n=0}^{\infty} n (\frac{1}{3})^n = \displaystyle \sum_{n=1}^{\infty} n (\frac{1}{3})^n = g(\frac{1}{3}) = \frac{\frac{1}{3}}{(1-\frac{1}{3})^2} = \frac{3}{4} = 0.75 \\
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{ב.1)}
+\begin{lefteqs}
+    f(x) = \arctan(x) \cdot \sin(x) - x^2
+\end{lefteqs}
+
+נכתוב פיתוח מקלורן של $f(x)$:
+
+\begin{lefteqs}
+    \forall |x|<1 \quad \arctan(x) = \displaystyle \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{2k+1} \\
+    \forall x \in \mathbb{R} \quad \sin(x) = \displaystyle \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{(2k+1)!}
+\end{lefteqs}
+
+לכן לכל $|x|<1$ מתקיים:
+
+\begin{lefteqs}
+    f(x) = \displaystyle \sum_{m=0}^{\infty} (-1)^m \frac{x^{2m+1}}{2m+1} \cdot \displaystyle \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{(2n+1)!} - x^2 \\
+    = (x - \frac{x^3}{3} + \frac{x^5}{5} - \dots)(x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots) - x^2 \\
+    = x^2 - x^4(\frac{1}{3!} + \frac{1}{3}) + x^6(\frac{1}{5!} + \frac{1}{5} + \frac{1}{3 \cdot 3!}) - x^8(\frac{1}{3 \cdot 5!} + \frac{1}{5 \cdot 3!}) + \dots - x^2 \\
+    = x^4 \left[ -(\frac{1}{3!} + \frac{1}{3}) + x^2(\frac{1}{5!} + \frac{1}{5} + \frac{1}{3 \cdot 3!}) - x^4(\frac{1}{3 \cdot 5!} + \frac{1}{5 \cdot 3!}) + \dots \right]
+\end{lefteqs}
+
+כלומר:
+
+\begin{lefteqs}
+    f(x) = x^4 \displaystyle \sum_{n=0}^{\infty} a_n x^n
+\end{lefteqs}
+
+כאשר $a_n = 0$ לכל $n$ אי זוגי.
+
+נסמן $S(x) = \sum_{n=0}^{\infty} a_n x^n$ כך ש $f(x) = x^4 S(x)$, וכן $S(0) = a_0$.
+
+$S(x)$ מוגדרת ע"י טור חזקות. ידוע כי לכל $|x|<1$, $f(x) = x^4 S(x)$, לכל $x$ כך ש $x^4$ שונה מ-0 (בסביבה נקובה של $x=0$). טור החזקות של $f$ מתכנס בתחום $|x|<1$, והכפלה בקבוע $\frac{1}{x^4}$ לא משנה את ההתכנסות ולכן $S(x)$ מתכנס בתחום (וכמובן ב $x=0$ הטור מתכנס), כך שלטור רדיוס התכנסות $R \neq 0$.
+
+לפי 11.12.1 הטור $S(x)$ ניתן לגזירה בתחום $(-1,1)$ ולכן גזיר בו.
+
+$S(x)$ רציפה ב $x=0$, ו $S(0) = a_0 < 0$. ע"פ הגדרת הרציפות:
+
+עבור $0 < \varepsilon_0 < |a_0|$ קיים $0 < \delta < 1$ כך שבסביבה $|x| < \delta$ מתקיים:
+
+\begin{lefteqs}
+    |S(x) - S(0)| < \varepsilon_0 \Rightarrow S(x) - a_0 < \varepsilon_0 \Rightarrow S(x) < \varepsilon_0 + a_0 \\
+    \varepsilon_0 < |a_0| = -a_0 \Rightarrow \varepsilon_0 + a_0 < 0 \Rightarrow S(x) < \varepsilon_0 + a_0 < 0
+\end{lefteqs}
+
+לכן $S(x) < 0$ בסביבה זו.
+
+נזכיר כי $x^4$ חיובית ושווה 0 בנק' $x=0$, ולכן $f(x)$ שלילית בסביבה נקובה של $x=0$ ושווה 0 בנק' $x=0$, ולכן $x=0$ היא נק' מקסימום מקומי של $f(x)$.
+
+כלומר מתקיים: קיים $\delta > 0$ כך שלכל $|x| < \delta$, $x \neq 0$ מתקיים $f(x) < 0 = f(0)$.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{ב.2)}
+
+\begin{lefteqs}
+    f''(x) = \frac{2\cos(x)}{1+x^2} - \frac{2x\sin(x)}{(1+x^2)^2} - \arctan(x)\sin(x) - 2 \\
+    f''(0) = 2 - 0 - 0 - 2 = 0
+\end{lefteqs}
+
+אילו $f''(0) \neq 0$ ישנו משפט שמאפשר לנו לדעת האם הנק' היא נק' מינימום או מקסימום מקומי, אך היה גם צורך להראות כי $f'(0) = 0$.
+
+כלומר הנגזרת השנייה לא עוזרת, ראשית כי $f''(0) = 0$, ושנית כי נצטרך להראות גם $f'(0) = 0$.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 3}
+
+מישור $S_1$ עובר בנק': $A = (0,6,0)$, $B = (3,2,2)$
+
+מישור $S_2$ מקביל ל $S_1$ ועובר בנק': $C = (-1,6,14)$, $D = (4,4,8)$.
+
+\begin{lefteqs}
+    S_1: \, ax + by + cz = d_1 \\
+    S_2: \, ax + by + cz = d_2 \\
+    \\
+    6b = d_1 \, , \quad 3a + 2b + 2c = d_1 \\
+    -a + 6b + 14c = d_2 \, , \quad 4a + 4b + 8c = d_2 \\
+    \\
+    b = \frac{d_1}{6} \, , \quad 3a + \frac{d_1}{3} + 2c = d_1 \Rightarrow \frac{9}{2}a + 3c = d_1 \\
+    -a + d_1 + 14c = d_2 \Rightarrow -a + \frac{9}{2}a + 3c + 14c = d_2 \\
+    \Rightarrow \frac{7}{2}a + 17c = d_2 \\
+    4a + 4\frac{d_1}{6} + 8c = 4a + \frac{2}{3}(\frac{9}{2}a + 3c) + 8c = \\
+    = 7a + 10c = \frac{7}{2}a + 17c \Rightarrow 7c = \frac{7}{2}a \Rightarrow a = 2c \\
+    c = 1 \, , \quad a = 2 \\
+    \frac{9}{2} \cdot 2 + 3 \cdot 1 = 6 \cdot b \Rightarrow b = 2 \\
+    \\
+    d_1 = 6 \cdot 2 = 12 \, , \quad d_2 = 4 \cdot 2 + 4 \cdot 2 + 8 \cdot 1 = 24 \\
+    S_1: \, 2x + 2y + z = 12 \\
+    S_2: \, 2x + 2y + z = 24
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 4}
+
+\textbf{א)}
+
+\begin{lefteqs}
+    L_1(t) = (t, \, 1+t, \, 3t-3) \\
+    L_2 = \begin{cases}
+        x + 6y + z + 15 = 0 \\
+        2x + 2y - 3z + 10 = 0
+    \end{cases}
+\end{lefteqs}
+
+נבדוק אם הישרים נפגשים:
+
+\begin{lefteqs}
+    t + 6(t+1) + 3t - 3 + 15 = 0 \\
+    t + 6t + 6 + 3t - 3 + 15 = 10t + 18 = 0 \Rightarrow t = -\frac{18}{10} = -\frac{9}{5} \\
+    \\
+    2t + 2(t+1) - 3(3t-3) + 10 = 0 \\
+    2t + 2t + 2 - 9t + 9 + 10 = -5t + 21 = 0 \Rightarrow t = \frac{21}{5}
+\end{lefteqs}
+
+כלומר, הישר $L_1$ נפגש עם שני המישורים המרכיבים את $L_2$ בנקודות שונות, כלומר אין נק' על $L_1$ שנמצאת על שני המישורים שמרכיבים את $L_2$, ולכן הם לא נפגשים.
+
+נבדוק האם הישרים מקבילים. $L_1$ מקביל ל $L_2$ אם ורק אם הוא מקביל לשני המישורים שמרכיבים אותו:
+
+\begin{lefteqs}
+    (t, \, 1+t, \, 3t-3) = t(1,1,3) + (0,1,-3)
+\end{lefteqs}
+
+נבדוק אם הכיוון של $L_1$, $(1,1,3)$, ניצב לנורמלים $(2,2,-3)$, $(1,6,1)$:
+
+\begin{lefteqs}
+    (1,1,3) \cdot (2,2,-3) = 2 + 2 - 9 = -5 \\
+    (1,1,3) \cdot (1,6,1) = 1 + 6 + 3 = 10
+\end{lefteqs}
+
+כלומר $L_1$ לא מקביל ל $L_2$ וגם הם לא נפגשים, ולכן הישרים מצטלבים.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{ב)}
+
+יהי מישור המכיל את $L_1$:
+
+\begin{lefteqs}
+    ax + by + cz = d
+\end{lefteqs}
+
+נבחר שתי נקודות על $L_1$, נבחר $t=0$, $t=1$: $(0,1,-3)$, $(1,2,0)$
+
+כדי שנוכל למצוא מישור שהוא מקביל ל $L_2$ (מישור $\pi$), נמצא את $u$ (וקטור הכיוון של $L_2$):
+
+\begin{lefteqs}
+    \underline{z=0:} \quad x + 6y + 15 = 0 \, , \quad 2x + 2y + 10 = 0 \\
+    3x + 8y + 25 = 0 \Rightarrow x = \frac{1}{3}(-8y - 25) \\
+    \frac{2}{3}(-8y - 25) + 2y + 10 = -\frac{16}{3}y - \frac{50}{3} + 2y + 10 = 0 \\
+    \Rightarrow \frac{10}{3}y = -\frac{20}{3} \Rightarrow y = -2 \\
+    x = \frac{1}{3}(-8 \cdot (-2) - 25) = \frac{1}{3}(16 - 25) = \frac{1}{3} \cdot (-9) = -3 \Rightarrow x = -3 \\
+    q_1 = (-3, -2, 0) \\
+    \\
+    \underline{z=1:} \quad x + 6y + 1 + 15 = 0 \, , \quad 2x + 2y - 3 + 10 = 0 \\
+    x = -16 - 6y \, , \quad -32 - 12y + 2y + 7 = 0 \Rightarrow 10y = -25 \\
+    \Rightarrow y = -2.5 \, , \quad x = -16 + 15 = -1 \\
+    q_2 = (-1, -2.5, 1) \\
+    \\
+    u = q_2 - q_1 = (-1 + 3, \, -2.5 + 2, \, 1 - 0) = (2, -\frac{1}{2}, 1) \\
+    \\
+    \pi: \, ax + by + cz = d \\
+    \Rightarrow b - 3c = d \, , \quad a + 2b = d \, , \quad 4a - b + 2c = 0 \\
+    b - 3c = a + 2b \Rightarrow b = -a - 3c \\
+    4a + a + 3c + 2c = 0 \Rightarrow 5a + 5c = 0 \Rightarrow a = -c \Rightarrow a = 1, \, c = -1 \\
+    b = -1 + 3 = 2 \Rightarrow d = 2 + 3 = 5
+\end{lefteqs}
+
+נמצא את המרחק בין נקודה על $L_2$ לבין $\pi$:
+
+\begin{lefteqs}
+    \Delta = \frac{|a \cdot x_0 + b y_0 + d z_0 - d|}{\sqrt{a^2 + b^2 + c^2}} = \frac{|1 \cdot (-3) + 2(-2) - 1 \cdot 0 - 5|}{\sqrt{2^2 + 1^2 + (-1)^2}} = \frac{12}{\sqrt{6}} = 2\sqrt{6}
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 5}
+
+\textbf{א)}
+
+נתון הישר $\frac{x}{3} + \frac{y}{4} = 1$. וקטור הכיוון של הישר הוא $(-3,4)$. נמצא את ההיטל של $(0,-10)$ לכיוון הישר:
+
+\begin{lefteqs}
+    \vec{u}_1 = \frac{(0,-10) \cdot (-3,4)}{\sqrt{(-3)^2 + 4^2}} \cdot \frac{(-3,4)}{\sqrt{(-3)^2 + 4^2}} = \frac{-40}{25}(-3,4) = -\frac{8}{5}(-3,4) \\
+    \vec{u}_1 = (\frac{24}{5}, -\frac{32}{5})
+\end{lefteqs}
+
+הנורמל לישר הוא $(4,3)$:
+
+\begin{lefteqs}
+    \vec{u}_2 = \frac{(0,-10) \cdot (4,3)}{4^2 + 3^2}(4,3) = \frac{-30}{25}(4,3) = -\frac{6}{5}(4,3) = (-\frac{24}{5}, -\frac{18}{5}) \\
+    \vec{u}_2 = (-\frac{24}{5}, -\frac{18}{5})
+\end{lefteqs}
+
+בשביל הציור נחשב את גודל הווקטורים:
+
+\begin{lefteqs}
+    |\vec{u}_1| = \sqrt{(\frac{24}{5})^2 + (-\frac{32}{5})^2} = 8 \, , \quad |\vec{u}_2| = \sqrt{(-\frac{24}{5})^2 + (-\frac{18}{5})^2} = 6
+\end{lefteqs}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{maman_1_q5a.png}
+\end{figure}
+
+\newpage
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{ב)}
+
+נמצא את מרחק הנק' $(5,3,-1)$ מהישר:
+
+\begin{lefteqs}
+    \vec{r}(t) = (5t+5, \, 4t+2, \, t-3) = t(5,4,1) + (5,2,-3)
+\end{lefteqs}
+
+וקטור הכיוון של הישר הוא $(5,4,1)$. נבחר נקודה על $r$, $(5,2,-3)$, ונמצא את הווקטור בינה לבין הנקודה הנתונה בשאלה:
+
+\begin{lefteqs}
+    \vec{v} = (5,3,-1) - (5,2,-3) = (0,1,2)
+\end{lefteqs}
+
+ההיטל של וקטור זה על כיוונו של $r$ הוא:
+
+\begin{lefteqs}
+    \frac{(0,1,2) \cdot (5,4,1)}{5^2 + 4^2 + 1^2}(5,4,1) = \frac{4+2}{25+16+1}(5,4,1) = \frac{6}{42}(5,4,1)
+\end{lefteqs}
+
+נמצא וקטור ניצב ל $\vec{r}(t)$ שמגיע ל $(5,3,-1)$:
+
+\begin{lefteqs}
+    \vec{u} = \vec{v} - \frac{6}{42}(5,4,1) = (0,1,2) - (\frac{5}{7}, \frac{4}{7}, \frac{1}{7}) = (-\frac{5}{7}, \frac{3}{7}, \frac{13}{7})
+\end{lefteqs}
+
+נוודא כי $\vec{u}$ ניצב ל $\vec{r}$:
+
+\begin{lefteqs}
+    \vec{u} \cdot \vec{r} = (-\frac{5}{7}, \frac{3}{7}, \frac{13}{7}) \cdot (5,4,1) = 0
+\end{lefteqs}
+
+מרחק הנק' מהישר הוא:
+
+\begin{lefteqs}
+    |\vec{u}| = \sqrt{(-\frac{5}{7})^2 + (\frac{3}{7})^2 + (\frac{13}{7})^2} = \frac{\sqrt{203}}{7}
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{ג)}
+
+וקטורי הכיוון הם $(1,2,3)$ ו $(0,1,1)$, וכיוון שהם בלתי תלויים לינארית, הישרים אינם מקבילים. נוודא שלא נחתכים:
+
+\begin{lefteqs}
+    (4,1,0) + t_1(1,2,3) = (2,0,-1) + t_2(0,1,1) \\
+    4 + t_1 = 2 \Rightarrow t_1 = -2 \, , \quad 1 + 2t_1 = t_2 \Rightarrow t_2 = -3 \, , \quad 3t_1 = -1 + t_2 \\
+    \Rightarrow -6 = -4
+\end{lefteqs}
+
+קיבלנו פסוק שקר, כלומר הישרים אינם נחתכים.
+
+כלומר הישרים אינם מקבילים ואינם נחתכים, כלומר מצטלבים.
+
+נסמן ב $\vec{n}$ את הישר שניצב לשני הישרים:
+
+\begin{lefteqs}
+    \vec{n} = (a,b,c) \, , \quad (a,b,c) \cdot (1,2,3) = (a,b,c) \cdot (0,1,1) = 0 \\
+    a + 2b + 3c = 0 \, , \quad b + c = 0 \Rightarrow b = -c \\
+    a + 2b - 3b = 0 \Rightarrow a = b \\
+    \vec{n} = (1,1,-1)
+\end{lefteqs}
+
+נסמן ב $\vec{v}$ וקטור בין שתי נקודות על הישרים (ניקח $t=0$ בשניהם):
+
+\begin{lefteqs}
+    \vec{v} = (2,0,-1) - (4,1,0) = (-2,-1,-1)
+\end{lefteqs}
+
+ונמצא את המרחק בין הישרים ע"י היטל $\vec{v}$ על $\vec{n}$:
+
+\begin{lefteqs}
+    d = \frac{|\vec{v} \cdot \vec{n}|}{|\vec{n}|} = \left| \frac{(-2,-1,-1) \cdot (1,1,-1)}{\sqrt{1^2 + 1^2 + (-1)^2}} \right| = \left| \frac{-2-1+1}{\sqrt{3}} \right| = \frac{2}{\sqrt{3}}
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large שאלה 6}
+
+\begin{lefteqs}
+    r(t) = \vec{a}\cos(t) + \vec{b}\sin(t) \, , \quad 0 \leq t \leq 2\pi \\
+    \frac{dr(t)}{dt} = \vec{b}\cos(t) - \vec{a}\sin(t) \\
+    \\
+    \forall t \in [0, 2\pi] \, , \quad r(t) \cdot \frac{dr(t)}{dt} = \\
+    = (\vec{a}\cos(t) + \vec{b}\sin(t)) \cdot (\vec{b}\cos(t) - \vec{a}\sin(t)) \\
+    = \vec{a} \cdot \vec{b} \cos^2(t) - \vec{a}^2 \cos(t)\sin(t) + \vec{b}^2 \cos(t)\sin(t) - \vec{a} \cdot \vec{b} \sin^2(t) \\
+    = \vec{a} \cdot \vec{b} (\cos^2(t) - \sin^2(t)) + (\vec{b}^2 - \vec{a}^2)\cos(t)\sin(t)
+\end{lefteqs}
+
+$\vec{a}, \vec{b}$ וקטורי יחידה, לכן $\vec{a}^2 = \vec{b}^2 = 1$ ולכן $\vec{b}^2 - \vec{a}^2 = 0$
+
+וכן הווקטורים ניצבים, לכן $\vec{a} \cdot \vec{b} = 0$, כלומר:
+
+\begin{lefteqs}
+    r(t) \cdot \frac{dr(t)}{dt} = 0
+\end{lefteqs}
+
+וקטור המיקום ניצב לווקטור המהירות (תנועה מעגלית).
+
+\end{document}

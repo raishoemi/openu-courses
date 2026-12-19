@@ -1,0 +1,405 @@
+\documentclass[14pt]{extarticle}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Hebrew setup
+\setdefaultlanguage{hebrew}
+\setotherlanguage{english}
+\newfontfamily\hebrewfont[Script=Hebrew]{Arial}
+
+% Math font setup for proper Greek symbols
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% Increase line spacing throughout document
+\linespread{1.3}
+
+\usepackage[margin=1in]{geometry}
+
+% Left-aligned equation environment
+\newenvironment{lefteqs}{%
+    \begin{english}%
+    \begin{flushleft}%
+    \renewcommand{\arraystretch}{1.3}%
+    $\begin{array}{@{}l@{}}%
+}{%
+    \end{array}$%
+    \end{flushleft}%
+    \end{english}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{מטלה 2 - פיסיקה של החלקיקים היסודיים    }}\\[0.5em]
+    {\large שי רואימי - 318986270}\\[0.3em]
+\end{center}
+
+\hrule
+\vspace{2em}
+
+\textbf{\large 1.}
+
+במערכת הייחוס של המעבדה, ביחידות בהן $c=1$:
+\begin{lefteqs}
+    p^\mu_{\bar{p}} = \left( E_{\bar{p}} \, , \vec{p} \right) \, , \quad E_{\bar{p}} = \sqrt{p^2 + m_p^2} \\
+    p^\mu_{p} = \left( m_p \, , \vec{0} \right) \, , \quad p^\mu_{total} = \left( E_{\bar{p}} + m_p \, , \vec{p} \right)
+\end{lefteqs}
+
+במערכת מרכז המומנטום (CM) נסמן $E_{cm}$ כך ש:
+\begin{lefteqs}
+    p^\mu_{total} = \left( E_{cm} \, , \vec{0} \right)
+\end{lefteqs}
+
+הגודל $p^\mu_{total} \, p_{total,\mu}$ אינווריאנטי בין מערכות הייחוס ולכן:
+\begin{lefteqs}
+    p^\mu_{total} = \left( E_{total} \, , \vec{p}_{total} \right) \, , \quad p_{total,\mu} = \left( E_{total} \, , -\vec{p}_{total} \right) \\
+    \Rightarrow E_{cm}^2 = E_{total}^2 - |\vec{p}_{total}|^2 = \left( E_{\bar{p}} + m_p \right)^2 - p^2 \\
+    = E_{\bar{p}}^2 - p^2 + 2 E_{\bar{p}} m_p + m_p^2
+\end{lefteqs}
+
+עבור חלקיק בודד הגודל $p^\mu p_\mu = E^2 - |\vec{p}|^2$ הוא אינווריאנטי.
+במערכת המנוחה של האנטי-פרוטון $E = m \, , \vec{p} = 0$ ולכן $E_{\bar{p}}^2 - p^2 = m_{\bar{p}}^2 = m_p^2$:
+\begin{lefteqs}
+    \Rightarrow E_{cm}^2 = 2 m_p \left( E_{\bar{p}} + m_p \right)
+\end{lefteqs}
+
+נבחן את הגבול במצב בו כל פיון נייטרלי, ונניח כי מסת פיון היא $m_\pi = 135 \frac{MeV}{c^2}$.
+
+ל-$N$ פיונים במנוחה במערכת מרכז התנע, האנרגיה הכוללת היא $N \cdot 135 \, MeV$.
+
+ע"פ שימור אנרגיה במערכת מרכז התנע:
+\begin{lefteqs}
+    2 m_p \left( E_{\bar{p}} + m_p \right) = \left( N \cdot 135 \right)^2
+\end{lefteqs}
+
+נמיר $135 \, MeV = 0.135 \, GeV$ וכן $m_p = 0.938 \, GeV$:
+\begin{lefteqs}
+    2 \cdot 0.938 \left( 200 + 0.938 \right) = \left( N \cdot 0.135 \right)^2 \\
+    N = 143.818
+\end{lefteqs}
+
+לכן המספר המקסימלי של פיונים שיכולים להיווצר הוא $143$.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 2.}
+(שאלה 3.4 מספר הקורס)
+
+מיואון מקרינה קוסמית נוצר באטמוספירה בגובה $8{,}000 \, m$ ונע לכיוון כדור הארץ במהירות $0.998c$.
+
+\textbf{א)}
+עבור זמן חיים של $2.2 \cdot 10^{-6}$ שניות, על פי פיזיקה לא יחסותית המיואון יספיק לעבור:
+\begin{lefteqs}
+    X = V \cdot t = 0.998 \cdot 3 \cdot 10^{8} \cdot 2.2 \cdot 10^{-6} \\
+    \Rightarrow X = 658.68 \, m \\
+    8000 - 658.68 = 7341.32 \, m
+\end{lefteqs}
+
+כלומר הוא יספיק להגיע לגובה $7341.32 \, m$.
+
+\textbf{ב)}
+עם יחסות פרטית, במערכת הייחוס של המיואון, הוא חי זמן:
+\begin{lefteqs}
+    t_\mu = \gamma \cdot t_{lab} = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} \cdot 2.2 \cdot 10^{-6} = \frac{1}{\sqrt{1 - (0.998)^2}} \cdot 2.2 \cdot 10^{-6} \\
+    \Rightarrow t_\mu = 3.48 \cdot 10^{-5}
+\end{lefteqs}
+
+ולכן:
+\begin{lefteqs}
+    X = V \cdot t_\mu = 0.998 \cdot 3 \cdot 10^{8} \cdot 3.48 \cdot 10^{-5} = 10{,}419 \, m
+\end{lefteqs}
+
+כלומר המיואון יגיע לפני כדור הארץ.
+
+\textbf{ג)}
+נבדוק אם פיון מגיע לפני כדור הארץ:
+\begin{lefteqs}
+    t_\pi = \gamma \cdot 2.6 \cdot 10^{-8} = 4.11 \cdot 10^{-7} \, sec \\
+    X = V t = 123 \, m
+\end{lefteqs}
+
+הפיון לא יגיע לפני כדור הארץ, אלא יעבור רק מרחק של $123$ מטר.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 3.}
+(שאלה 3.15 מספר הקורס)
+
+נתון פיון הנע במהירות $v$ ומתפרק למיואון וניטרינו: $\pi^- \to \mu^- + \bar{\nu}_\mu$.
+אם הניטרינו נע בזווית $90^\circ$ לכיוון הפיון המקורי, נמצא את הזווית בה ינוע $\mu$.
+
+נעזר בשימור תנע. אציין כי אסמן וקטורים תלת-ממדיים ב-$\vec{p}$
+ווקטורים 4-ממדיים (four-vectors) ב-$p$ (בלי חץ, כדי להימנע מבלבול בסימון).
+\begin{lefteqs}
+    p_\pi = p_\mu + p_\nu \Rightarrow p_\mu = p_\pi - p_\nu \Rightarrow p_\mu^2 = p_\pi^2 + p_\nu^2 - 2 p_\pi \cdot p_\nu \\
+    p^2 = p^\mu p_\mu = m^2 c^2 \\
+    p_\pi^2 = m_\pi^2 c^2 \, , \quad p_\nu^2 = 0 \, , \quad p_\mu^2 = m_\mu^2 c^2 \\
+    p_\pi \cdot p_\nu = \frac{E_\pi}{c} \cdot \frac{E_\nu}{c} - \vec{p}_\pi \cdot \vec{p}_\nu
+\end{lefteqs}
+
+כאשר $\vec{p}_\pi \cdot \vec{p}_\nu = 0$ (הווקטורים אנכים זה לזה), לכן:
+\begin{lefteqs}
+    m_\mu^2 c^2 = m_\pi^2 c^2 - 2 \frac{E_\pi E_\nu}{c^2} \\
+    E_\pi = \gamma m_\pi c^2 \, , \quad E_\nu = |\vec{p}_\nu| c + m_\nu^2 c^4 = |\vec{p}_\nu| c \\
+    \left( m_\pi^2 - m_\mu^2 \right) c^2 = 2 \gamma m_\pi |\vec{p}_\nu| c \Rightarrow |\vec{p}_\nu| = \frac{\left( m_\pi^2 - m_\mu^2 \right) c^2}{2 \gamma m_\pi c}
+\end{lefteqs}
+
+כאשר $|\vec{p}_\pi| = \gamma m_\pi v$, ולכן:
+\begin{lefteqs}
+    \tan(\theta) = \frac{|\vec{p}_\nu|}{|\vec{p}_\pi|} = \frac{\left( m_\pi^2 - m_\mu^2 \right) c}{2 \gamma m_\pi \cdot \gamma m_\pi v} \\
+    \Rightarrow \tan(\theta) = \frac{1 - \frac{m_\mu^2}{m_\pi^2}}{2 \beta \gamma^2}
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 4.}
+(שאלה 4.6 מספר הקורס)
+
+נתון וקטור $A = \begin{pmatrix} a_x \\ a_y \end{pmatrix}$, נמצא את המטריצה $R(\theta)$ המקיימת
+$\begin{pmatrix} a_x' \\ a_y' \end{pmatrix} = R(\theta) A$,
+כאשר $R(\theta)$ מייצגת סיבוב בזווית $\theta$.
+\begin{lefteqs}
+    \hat{x}' = \cos(\theta) \hat{x} + \sin(\theta) \hat{y} \\
+    \hat{y}' = -\sin(\theta) \hat{x} + \cos(\theta) \hat{y}
+\end{lefteqs}
+
+\begin{lefteqs}
+    a_x' = \vec{A} \cdot \hat{x}' \qquad \left( \vec{A} = a_x \hat{x} + a_y \hat{y} \right) \\
+    a_x' = \left( a_x \hat{x} + a_y \hat{y} \right) \cdot \left( \cos(\theta) \hat{x} + \sin(\theta) \hat{y} \right) \\
+    \quad = \cos(\theta) a_x + \sin(\theta) a_y \\
+    a_y' = \left( a_x \hat{x} + a_y \hat{y} \right) \cdot \left( -\sin(\theta) \hat{x} + \cos(\theta) \hat{y} \right) \\
+    \quad = -a_x \sin(\theta) + a_y \cos(\theta)
+\end{lefteqs}
+
+\begin{lefteqs}
+    A' = \begin{pmatrix} a_x' \\ a_y' \end{pmatrix} = \begin{pmatrix} \cos(\theta) a_x + \sin(\theta) a_y \\ -\sin(\theta) a_x + \cos(\theta) a_y \end{pmatrix} \\
+    R(\theta) = \begin{pmatrix} \cos(\theta) & \sin(\theta) \\ -\sin(\theta) & \cos(\theta) \end{pmatrix} \\
+    R R^T = \begin{pmatrix} \cos(\theta) & \sin(\theta) \\ -\sin(\theta) & \cos(\theta) \end{pmatrix} \begin{pmatrix} \cos(\theta) & -\sin(\theta) \\ \sin(\theta) & \cos(\theta) \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I
+\end{lefteqs}
+
+לכן, $R(\theta)$ אורתוגונלית:
+\begin{lefteqs}
+    |R(\theta)| = \begin{vmatrix} \cos(\theta) & \sin(\theta) \\ -\sin(\theta) & \cos(\theta) \end{vmatrix} = \cos^2(\theta) + \sin^2(\theta) = 1
+\end{lefteqs}
+
+לכן הקבוצה שמתוארת על ידי $R(\theta)$ היא $SO(2)$.
+
+\begin{lefteqs}
+    R(\theta_1) R(\theta_2) = \begin{pmatrix} \cos\theta_1 & \sin\theta_1 \\ -\sin\theta_1 & \cos\theta_1 \end{pmatrix} \begin{pmatrix} \cos\theta_2 & \sin\theta_2 \\ -\sin\theta_2 & \cos\theta_2 \end{pmatrix} \\
+    = \begin{pmatrix} \cos\theta_1 \cos\theta_2 - \sin\theta_1 \sin\theta_2 & \cos\theta_1 \sin\theta_2 + \cos\theta_2 \sin\theta_1 \\ -\cos\theta_2 \sin\theta_1 - \cos\theta_1 \sin\theta_2 & -\sin\theta_2 \sin\theta_1 + \cos\theta_1 \cos\theta_2 \end{pmatrix} \\
+    \cos(\theta_1 + \theta_2) = \cos(\theta_1) \cos(\theta_2) - \sin(\theta_1) \sin(\theta_2) \\
+    \sin(\theta_1 + \theta_2) = \sin(\theta_1) \cos(\theta_2) + \cos(\theta_1) \sin(\theta_2) \\
+    R(\theta_1) R(\theta_2) = \begin{pmatrix} \cos(\theta_1 + \theta_2) & \sin(\theta_1 + \theta_2) \\ -\sin(\theta_1 + \theta_2) & \cos(\theta_1 + \theta_2) \end{pmatrix} = R(\theta_1 + \theta_2)
+\end{lefteqs}
+
+כנדרש.
+
+לכן, הקבוצה Abelian כי $R(\theta_1) R(\theta_2) = R(\theta_2) R(\theta_1)$.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 5.}
+(שאלה 4.11 מספר הקורס)
+
+במערכת CM (מרכז מומנטום) החלקיק $\Delta^{++}$ במנוחה, ולכן סך המומנטום הזוויתי מוגדר על ידי הספין של החלקיק.
+החלקיק שייך ל-Baryon Decuplet ולכן בעל ספין $\frac{3}{2}$.
+הספין של הפרוטון הוא $\frac{1}{2}$ ול-$\pi^+$ אין ספין.
+
+הערך $l=1$ אפשרי $\left( 1 + \frac{1}{2} = \frac{3}{2} \right)$ וכן הערך $l=2$ $\left( 2 - \frac{1}{2} = \frac{3}{2} \right)$.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 6.}
+(שאלה 4.37 מספר הקורס)
+
+נאמר שהדעיכות הדומיננטיות של $\eta$ הן:
+\begin{lefteqs}
+    \eta \to 2\gamma \quad (39\%) \\
+    \eta \to 3\pi \quad (55\%) \\
+    \eta \to \pi \pi \gamma \quad (5\%)
+\end{lefteqs}
+
+\textbf{א)}
+נזכיר כי $P$ (parity) נשמר באינטרקציות החזקות והאלקטרומגנטיות.
+בנוסף, בטבלה נתון כי $\eta$ הוא pseudoscalar, כלומר $\text{Parity} = -1$.
+
+עבור $\eta$ מתקיים $J=0$ (במנוחה ו-spin 0).
+לשני הפיונים ($2\pi$) גם כן spin 0, ולכן סך התנע הזוויתי מגיע מ-$l$ בלבד, $J=l$, ושימור תנע זוויתי מחייב $l=0$.
+ולכן שימור Parity מחייב:
+\begin{lefteqs}
+    P(\eta) = P(\pi) \cdot P(\pi) \cdot (-1)^l
+\end{lefteqs}
+
+אך כמובן $-1 \neq +1$, כלומר הדעיכה מפרה שימור parity ולכן לא תתכן.
+
+\textbf{ב)}
+נעזר באופרטור $G$. ידוע ש-$G$ נשמר באינטרקציות החזקות בלבד, כאשר:
+\begin{lefteqs}
+    G = C \times (180^\circ \text{ rotation in isospin space})
+\end{lefteqs}
+
+ל-$\eta$ אין שותפים טעונים במשפחה ולכן הוא isospin singlet, כלומר $I=0$.
+\begin{lefteqs}
+    G = C \times (-1)^I = C \times (-1)^0 \Rightarrow G(\eta) = C(\eta) = (-1)^{l+s}
+\end{lefteqs}
+
+נזכיר כי $P(\eta) = (-1)^{l+1} = -1$, ולכן $l$ מספר זוגי ולכן ערכו $0$.
+וכן $J = S + l = 0 \Rightarrow s = 0$, ולכן $G(\eta) = +1$.
+
+ואילו לתוצרי הדעיכה $G(3\pi) = (-1)^3 = -1$.
+
+כאשר $G(\eta) = +1$ ואילו $G(3\pi) = -1$.
+האינטרקציה החזקה משמרת $G$ ולכן הדעיכה $\eta \to 3\pi$ לא אפשרית באינטרקציה החזקה.
+האינטרקציה האלקטרומגנטית לא משמרת $G$ ולכן דעיכה זו כן נוצרת.
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 7.}
+(שאלה 4.20 מספר הקורס)
+
+\textbf{א)}
+\begin{lefteqs}
+    [\sigma_i, \sigma_j] = \sigma_i \sigma_j - \sigma_j \sigma_i = \delta_{ij} + i \epsilon_{ijk} \sigma_k - \delta_{ji} - i \epsilon_{jik} \sigma_k \\
+    \epsilon_{ijk} = -\epsilon_{jik} \, , \quad \delta_{ij} = \delta_{ji} \\
+    \Rightarrow [\sigma_i, \sigma_j] = 2 i \epsilon_{ijk} \sigma_k
+\end{lefteqs}
+
+\textbf{ב)}
+\begin{lefteqs}
+    \{\sigma_i, \sigma_j\} = \sigma_i \sigma_j + \sigma_j \sigma_i = \delta_{ij} + i \epsilon_{ijk} \sigma_k + \delta_{ji} + i \epsilon_{jik} \sigma_k
+\end{lefteqs}
+
+כמו בסעיף הקודם: $\epsilon_{ijk} = -\epsilon_{jik} \, , \, \delta_{ij} = \delta_{ji}$, ולכן:
+\begin{lefteqs}
+    \{\sigma_i, \sigma_j\} = 2 \delta_{ij}
+\end{lefteqs}
+
+\textbf{ג)}
+\begin{lefteqs}
+    (\vec{\sigma} \cdot \vec{a})(\vec{\sigma} \cdot \vec{b}) = (\sigma_i a_i)(\sigma_j b_j) = \sigma_i \sigma_j a_i b_j \\
+    = a_i b_j \left( \delta_{ij} + i \epsilon_{ijk} \sigma_k \right) \\
+    a_i b_j \delta_{ij} = \vec{a} \cdot \vec{b} \\
+    a_i b_j \cdot i \epsilon_{ijk} \sigma_k = i \epsilon_{ijk} a_i b_j \sigma_k = i \vec{\sigma} \cdot (\vec{a} \times \vec{b}) \\
+    \Rightarrow (\vec{\sigma} \cdot \vec{a})(\vec{\sigma} \cdot \vec{b}) = (\vec{a} \cdot \vec{b}) + i \vec{\sigma} \cdot (\vec{a} \times \vec{b})
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 8.}
+(שאלה 4.21 מספר הקורס)
+
+\textbf{א)}
+\begin{lefteqs}
+    e^{i \pi \frac{\sigma_z}{2}} = e^{\frac{i \pi}{2}} \cdot e^{\sigma_z} \\
+    e^M = \sum_n \frac{M^n}{n!} \Rightarrow e^{\sigma_z} = 1 + \sigma_z + \frac{\sigma_z^2}{2} + \frac{\sigma_z^3}{6} + \dots
+\end{lefteqs}
+
+כאשר:
+\begin{lefteqs}
+    \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \, , \quad \sigma_z^2 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I
+\end{lefteqs}
+
+כלומר,
+\begin{lefteqs}
+    \sigma_z^n = \begin{cases} \sigma_z & n \text{ odd} \\ I & n \text{ even} \end{cases}
+\end{lefteqs}
+
+נסמן $\theta = \frac{\pi}{2}$ ונחשב את $e^{i \theta \sigma_z}$:
+\begin{lefteqs}
+    e^{i \theta \sigma_z} = \sum_n (i\theta)^n \frac{\sigma_z^n}{n!} = \sum_{n \text{ even}} (-1)^{\frac{n}{2}} \cdot \theta^n \cdot \frac{1}{n!} + \sum_{n \text{ odd}} i (-1)^{\frac{n-1}{2}} \cdot \theta^n \cdot \frac{1}{n!} \cdot \sigma_z \\
+    \Rightarrow e^{i \theta \sigma_z} = \cos(\theta) \cdot I + i \sin(\theta) \cdot \sigma_z \\
+    \theta = \frac{\pi}{2} \Rightarrow \cos(\theta) = 0 \, , \, \sin(\theta) = 1 \Rightarrow \boxed{e^{i \theta \sigma_z} = i \sigma_z}
+\end{lefteqs}
+
+\textbf{ב)}
+רוטציה של $180^\circ$ סביב ציר $y$ היא $\vec{\theta} = \pi \hat{y}$:
+\begin{lefteqs}
+    U = e^{-i \theta \frac{\sigma_y}{2}} = \cos(\theta) + i \sin(\theta) \sigma_y \, , \quad \theta = -\frac{\pi}{2} \\
+    \Rightarrow U = \cos\left(-\frac{\pi}{2}\right) + i \sin\left(-\frac{\pi}{2}\right) \sigma_y = -i \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+\end{lefteqs}
+
+נראה ש-$U$ ממירה את ספין למעלה לספין למטה:
+\begin{lefteqs}
+    U \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+\end{lefteqs}
+
+\textbf{ג)}
+\begin{lefteqs}
+    U(\vec{\theta}) = e^{-i \vec{\theta} \cdot \vec{\sigma} \cdot \frac{1}{2}} = 1 + \left( -i \frac{\vec{\theta} \cdot \vec{\sigma}}{2} \right) + \frac{1}{2} \left( -i \frac{\vec{\theta} \cdot \vec{\sigma}}{2} \right)^2 + \frac{1}{3!} \left( -i \frac{\vec{\theta} \cdot \vec{\sigma}}{2} \right)^3 + \dots
+\end{lefteqs}
+
+לפי שאלה 4.20 (ג):
+\begin{lefteqs}
+    (\vec{\theta} \cdot \vec{\sigma})^2 = \vec{\theta} \cdot \vec{\theta} + i \vec{\sigma} \cdot (\vec{\theta} \times \vec{\theta}) = \theta^2
+\end{lefteqs}
+
+\begin{lefteqs}
+    U(\theta) = 1 - i \frac{(\vec{\theta} \cdot \vec{\sigma})}{2} - \frac{1}{2} \left( \frac{\theta}{2} \right)^2 + \frac{1}{3!} (\vec{\theta} \cdot \vec{\sigma}) \cdot \frac{\theta^2}{2^3} + \dots \\
+    = \sum_{n \text{ even}} \left( 1 - \frac{1}{2} \left( \frac{\theta}{2} \right)^2 + \frac{1}{4!} \left( \frac{\theta}{2} \right)^4 - \dots \right) + \sum_{n \text{ odd}} -i \frac{\vec{\theta} \cdot \vec{\sigma}}{\theta} \left( \frac{\theta}{2} - \frac{1}{3!} \left( \frac{\theta}{2} \right)^3 + \dots \right) \\
+    = \cos\left( \frac{\theta}{2} \right) - i (\hat{\theta} \cdot \vec{\sigma}) \sin\left( \frac{\theta}{2} \right)
+\end{lefteqs}
+
+\vspace{3em}
+\hrule
+\vspace{2em}
+
+\textbf{\large 9.}
+
+ראשית נצייר את אפשרויות הספין של המצב ההתחלתי.
+נסמן ב-$e_p$ את התנע בכיוון $z$, וב-$e_s$ את הספין בכיוון $z$.
+
+1) שני החלקיקים ימניים:
+\begin{lefteqs}
+    \begin{array}{r@{\qquad}l}
+        e^-_p \rightarrow & \leftarrow e^+_p \\
+        e^-_s \rightarrow & \leftarrow e^+_s
+    \end{array}
+\end{lefteqs}
+
+2) אלקטרון ימני ופוזיטרון שמאלי:
+\begin{lefteqs}
+    \begin{array}{r@{\qquad}l}
+        e^-_p \rightarrow & \leftarrow e^+_p \\
+        e^-_s \rightarrow & e^+_s \rightarrow
+    \end{array}
+\end{lefteqs}
+
+3) אלקטרון שמאלי ופוזיטרון ימני:
+\begin{lefteqs}
+    \begin{array}{r@{\qquad}l}
+        e^-_p \rightarrow & \leftarrow e^+_p \\
+        \leftarrow e^-_s & \leftarrow e^+_s
+    \end{array}
+\end{lefteqs}
+
+4) שני החלקיקים שמאליים:
+\begin{lefteqs}
+    \begin{array}{r@{\qquad}l}
+        e^-_p \rightarrow & \leftarrow e^+_p \\
+        \leftarrow e^-_s & e^+_s \rightarrow
+    \end{array}
+\end{lefteqs}
+
+לכל חלקיק יש 2 מצבי ספין אפשריים, ולמצב ההתחלתי (2 חלקיקים) יש 4 מצבים.
+
+\end{document}
